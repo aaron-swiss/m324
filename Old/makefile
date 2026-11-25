@@ -6,7 +6,7 @@ CXXFLAGS := -Wall -Wextra -std=c++17
 all: address main.exe
 
 ip:
-	@curl --fail --silent --show-error https://api.ipify.org > ip
+	@curl https://api.ipify.org > ip
 
 host:
 	@hostname > host
