@@ -63,63 +63,57 @@ Das Frontend ist eine Angular-App mit Standalone-Komponenten. Seiten:
 Der `SubjectService` ([frontend/src/app/subjects/subject.service.ts](frontend/src/app/subjects/subject.service.ts)) spricht mit dem Backend.
 Die Backend-URL steht in [frontend/src/environments/](frontend/src/environments/) (`apiUrl`, Standard: `http://localhost:8080`).
 
-## Installation
+## Lokale Einrichtung und Start
 
 ### Voraussetzungen
 
-- [JDK 25](https://adoptium.net/)
-- [Node.js](https://nodejs.org/) (aktuelle LTS-Version) mit npm
-- [Docker](https://docs.docker.com/get-docker/) mit Docker Compose (für die Datenbank)
-- Git
+- JDK 25. Mit `java -version` prüfst du die aktive Version.
+- Node.js 26 mit npm. Prüfe die Installation mit `node --version` und `npm --version`.
+- Docker mit Docker Compose v2. Starte unter Windows Docker Desktop und warte, bis Docker bereit ist. Mit `docker info` prüfst du die Verbindung.
+- Git, wenn du das Repository klonen möchtest.
 
-### 1. Repository klonen
+### 1. Projektordner öffnen
 
-```bash
-git clone https://gitlab.com/Rajethan-Ranjan/m324-grade-compass.git
-cd m324-grade-compass
+Wenn du das Repository noch nicht lokal hast, führe diese Befehle aus:
+
+```powershell
+git clone https://github.com/aaron-swiss/m324.git
+cd m324
 ```
 
-### 2. Datenbank starten
+Wechsle vom Hauptverzeichnis des Repositorys aus in den Projektordner:
 
-```bash
+```powershell
+cd m324-grade-compass-main
+```
+
+### 2. Datenbank und Backend starten
+
+Führe im Projektordner in PowerShell aus:
+
+```powershell
 cd backend
-docker compose up -d
+docker compose up -d postgres
+.\mvnw.cmd spring-boot:run
 ```
 
-Das startet PostgreSQL auf Port 5432 mit diesen Standardwerten:
+Unter macOS oder Linux lautet der letzte Befehl `./mvnw spring-boot:run`. Maven wird über den Wrapper eingerichtet. Beim ersten Start werden die Backend-Abhängigkeiten heruntergeladen.
 
-| Einstellung | Wert |
-|---|---|
-| Datenbank | `gcdb` |
-| Benutzer | `gcdbUser` |
-| Passwort | `gcdbPassword123!` |
+PostgreSQL ist auf Port 5432 erreichbar. Das Backend verwendet lokal die Datenbank `gcdb`, den Benutzer `gcdbUser` und das in [backend/compose.yaml](backend/compose.yaml) hinterlegte Passwort. Für eine andere Datenbankverbindung kannst du `DB_URL`, `DB_USER` und `DB_PASSWORD` setzen.
 
-> Dieser Schritt kann auch übersprungen werden: Beim Start des Backends startet Spring Boot (`spring-boot-docker-compose`)
-> die Datenbank automatisch über `backend/compose.yaml`, wenn Docker läuft.
+Sobald Spring Boot gestartet ist, prüfe die API unter <http://localhost:8080/api/subjects>. Bei einer leeren Datenbank wird `[]` angezeigt. Lass das Terminal geöffnet.
 
-### 3. Backend starten
+### 3. Frontend starten
 
-```bash
-cd backend
-./mvnw spring-boot:run
-```
+Öffne ein zweites Terminal im Projektordner `m324-grade-compass-main` und führe aus:
 
-Das Backend läuft danach auf <http://localhost:8080>. Test: <http://localhost:8080/api/subjects> sollte `[]` liefern.
-
-Die Datenbank-Verbindung kann bei Bedarf über Umgebungsvariablen angepasst werden: `DB_URL`, `DB_USER`, `DB_PASSWORD`.
-Erlaubte CORS-Origins lassen sich mit der Property `app.cors.allowed-origins` ändern.
-
-### 4. Frontend starten
-
-In einem zweiten Terminal:
-
-```bash
+```powershell
 cd frontend
-npm install
+npm ci
 npm start
 ```
 
-Das Frontend läuft danach auf <http://localhost:4200>.
+Öffne im Browser <http://localhost:4200>. Verwende `localhost`, da das Backend diese Adresse standardmässig für Frontend-Anfragen erlaubt.
 
 ## Tests
 
@@ -164,15 +158,12 @@ Die Konfiguration steht in [local/compose.yaml](local/compose.yaml), die Daten l
 > Das Projekt enthält bisher nur den SonarQube-Server. Eine Analyse-Konfiguration (Projekt, Token, Scanner)
 > ist noch nicht eingerichtet.
 
-## Aufräumen
+## Anwendung stoppen
 
-```bash
-# Datenbank stoppen (im Ordner backend/)
-docker compose down
+Beende Frontend und Backend in ihren Terminals mit `Ctrl+C`. Stoppe anschliessend PostgreSQL vom Projektordner `m324-grade-compass-main` aus:
 
-# Datenbank stoppen und alle Daten löschen
-docker compose down -v
-
-# SonarQube stoppen (Daten bleiben erhalten)
-docker compose -f local/compose.yaml down
+```powershell
+docker compose -f backend/compose.yaml down
 ```
+
+Die Daten bleiben im Docker-Volume erhalten. Falls du SonarQube gestartet hast, kannst du es mit `docker compose -f local/compose.yaml down` stoppen.
