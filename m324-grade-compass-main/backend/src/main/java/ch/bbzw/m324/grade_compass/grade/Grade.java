@@ -8,17 +8,13 @@ public class Grade {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long Id;
+    private long id;
 
     @Column(nullable = false)
     private Long subjectId;
 
     @Column(name = "grade_value", nullable = false)
     private Double value;
-
-    // TODO: add a date to the grade
-    // TODO: add a weight to the grade
-    public String Comment;
 
     protected Grade(){}
 
@@ -27,7 +23,7 @@ public class Grade {
         this.value = value;
     }
 
-    public Long getId(){return Id;}
+    public Long getId(){return id;}
     public Long getSubjectId(){return subjectId;}
     public Double getValue(){return value;}
     public void setValue(Double value){this.value = value;}
