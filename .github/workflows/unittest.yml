@@ -13,13 +13,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: m324-grade-compass-main
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
+      # Das öffentliche Repository enthält einen Gitlink ohne .gitmodules.
+      - name: Repository auschecken
+        run: |
+          git init .
+          git fetch --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
 
       - uses: actions/setup-java@v5
         with:
@@ -35,4 +35,5 @@ jobs:
           cache-dependency-path: m324-grade-compass-main/frontend/package-lock.json
 
       - name: Backend- und Frontend-Tests
+        working-directory: m324-grade-compass-main
         run: make test
