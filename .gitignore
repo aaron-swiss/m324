@@ -1,0 +1,40 @@
+# Gilt für das ganze Repository.
+# Spezifische Regeln stehen in backend/.gitignore und frontend/.gitignore.
+
+# Lokale Konfiguration und Secrets
+.env
+.env.*
+!.env.example
+
+# Schlüssel und Keystores
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# Generierte Dateien
+node_modules/
+.angular/
+coverage/
+.sonar/
+.scannerwork/
+*.class
+*.o
+*.exe
+*.log
+
+# IDEs (.vscode wird im Frontend bewusst teilweise versioniert)
+.idea/
+*.iml
+/.vscode/
+/m324-grade-compass-main/.vscode/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+Desktop.ini

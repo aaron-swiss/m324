@@ -6,10 +6,20 @@ $(if $(SONAR_TOKEN),,$(error Aufruf: make linting <token>))
 $(eval $(SONAR_TOKEN):;@)
 endif
 
-.PHONY: test clean coverage linting docker docker-clean
+.PHONY: test test-backend test-frontend clean coverage linting docker docker-clean
 
-test:
+test: test-backend test-frontend
+
+test-backend:
+ifeq ($(OS),Windows_NT)
 	cd backend && mvnw.cmd test
+else
+	cd backend && sh ./mvnw --batch-mode test
+endif
+
+test-frontend:
+	cd frontend && npm ci
+	cd frontend && npm test -- --watch=false
 
 clean:
 	cd backend && mvnw.cmd clean
