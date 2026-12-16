@@ -1,8 +1,10 @@
-# Hier erstellt ihr alle Befehle damit die komplette Entwicklungsumgebung, installiert und gestartet werden kann
-# Die einzelnen Schrite um die Anwedungen zu starten findet ihr im README.md
-SONAR_HOST_URL ?= http://sonarqube:9000
-SONAR_NETWORK ?= sonar-net
-SONAR_TOKEN ?= sqa_0d0ae65f409f8edc4a7efae782901dc8f77ddfc7
+# Aufruf: make linting <token>
+ifeq ($(firstword $(MAKECMDGOALS)),linting)
+SONAR_TOKEN := $(word 2,$(MAKECMDGOALS))
+$(if $(SONAR_TOKEN),,$(error Aufruf: make linting <token>))
+# Make hält den Token für ein zweites Target, daher eine leere Regel dafür
+$(eval $(SONAR_TOKEN):;@)
+endif
 
 .PHONY: test clean coverage linting docker docker-clean
 
@@ -17,7 +19,7 @@ coverage:
 	mvn -f backend/pom.xml dependency:copy-dependencies -DoutputDirectory=target/dependency
 
 linting: coverage
-	docker run --rm -e "SONAR_HOST_URL=$(SONAR_HOST_URL)" -e "SONAR_TOKEN=$(SONAR_TOKEN)" --network "$(SONAR_NETWORK)" -v "$(CURDIR):/usr/src" sonarsource/sonar-scanner-cli
+	@docker run --rm -e SONAR_HOST_URL=http://sonarqube:9000 -e SONAR_TOKEN=$(SONAR_TOKEN) --network sonar-net -v "$(CURDIR):/usr/src" sonarsource/sonar-scanner-cli
 
 docker:
 	docker build -t grade-compass-backend:latest backend
