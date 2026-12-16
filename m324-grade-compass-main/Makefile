@@ -4,10 +4,20 @@ SONAR_HOST_URL ?= http://sonarqube:9000
 SONAR_NETWORK ?= sonar-net
 SONAR_TOKEN ?= sqa_0d0ae65f409f8edc4a7efae782901dc8f77ddfc7
 
-.PHONY: test clean coverage linting docker docker-clean
+.PHONY: test test-backend test-frontend clean coverage linting docker docker-clean
 
-test:
+test: test-backend test-frontend
+
+test-backend:
+ifeq ($(OS),Windows_NT)
 	cd backend && mvnw.cmd test
+else
+	cd backend && sh ./mvnw --batch-mode test
+endif
+
+test-frontend:
+	cd frontend && npm ci
+	cd frontend && npm test -- --watch=false
 
 clean:
 	cd backend && mvnw.cmd clean
