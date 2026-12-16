@@ -1,0 +1,39 @@
+# https://editorconfig.org
+# Das Frontend hat eine eigene .editorconfig (frontend/.editorconfig).
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{java,cpp}]
+indent_size = 4
+
+# Make verlangt Tabs
+[{Makefile,makefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+[pom.xml]
+indent_style = tab
+indent_size = 4
+
+# Zeilenenden wie in backend/.gitattributes
+[{*.sh,mvnw}]
+end_of_line = lf
+
+[*.{cmd,bat}]
+end_of_line = crlf
+
+# Generierter Maven Wrapper: Formatierung nicht verändern
+[{mvnw,mvnw.cmd}]
+indent_style = unset
+indent_size = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+
+[*.md]
+trim_trailing_whitespace = false
